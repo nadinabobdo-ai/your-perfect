@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار تخصص الروبوتات للناشئين</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover {
+            transform: scale(1.02);
+            background: rgba(59, 130, 246, 0.25);
+            border-color: #3b82f6;
+        }
+        .progress-bar {
+            transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide {
+            animation: slideUp 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <div id="quiz-container" class="max-w-2xl w-full glass-card p-6 md:p-10 shadow-2xl relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute -top-12 -left-12 w-40 h-40 bg-blue-600 rounded-full opacity-20 blur-3xl"></div>
+        <div class="absolute -bottom-12 -right-12 w-40 h-40 bg-indigo-600 rounded-full opacity-20 blur-3xl"></div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="text-center py-6">
+            <div class="mb-6 inline-flex p-5 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-3xl shadow-xl shadow-blue-500/20">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold mb-4 tracking-tight">مهمة استكشاف الروبوتات</h1>
+            <p class="text-blue-100 text-lg mb-8 opacity-80">أجب على الأسئلة لنكتشف تخصصك الجامعي المستقبلي ومعلومات مذهلة عنه!</p>
+            <button onclick="startQuiz()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-12 rounded-2xl transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-blue-600/30">
+                ابدأ التحدي
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden">
+            <div class="flex justify-between items-center mb-8">
+                <span id="question-number" class="text-blue-400 font-bold bg-blue-400/10 px-3 py-1 rounded-lg text-sm">السؤال 1 / 7</span>
+                <div class="w-1/2 bg-gray-700/50 h-2.5 rounded-full overflow-hidden">
+                    <div id="progress" class="progress-bar bg-gradient-to-r from-blue-500 to-indigo-400 h-full" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <h2 id="question-text" class="text-xl md:text-2xl font-bold mb-10 leading-snug">جارِ التجهيز...</h2>
+            
+            <div id="options-container" class="space-y-4">
+                <!-- Options injected here -->
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden animate-slide">
+            <div class="text-center mb-6">
+                <div class="mb-2 text-blue-300 font-medium tracking-widest uppercase text-sm">تخصصك المستقبلي هو</div>
+                <h2 class="text-3xl font-black text-white" id="result-title">...</h2>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Description -->
+                <div class="bg-white/5 p-5 rounded-2xl border border-white/10">
+                    <p id="result-desc" class="text-gray-200 text-lg leading-relaxed"></p>
+                </div>
+
+                <!-- Where to study & Facts -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-blue-900/30 p-4 rounded-xl border border-blue-500/30">
+                        <h4 class="font-bold text-blue-300 mb-2 flex items-center text-sm">
+                            <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0z"></path></svg>
+                            أين تدرس هذا؟
+                        </h4>
+                        <p id="result-study" class="text-gray-300 text-xs leading-relaxed"></p>
+                    </div>
+                    <div class="bg-indigo-900/30 p-4 rounded-xl border border-indigo-500/30">
+                        <h4 class="font-bold text-indigo-300 mb-2 flex items-center text-sm">
+                            <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"></path></svg>
+                            معلومة مذهلة!
+                        </h4>
+                        <p id="result-fact" class="text-gray-300 text-xs leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Personal points -->
+                <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                    <h4 class="font-bold text-blue-400 mb-3 text-sm">لماذا أنت بطل في هذا المجال؟</h4>
+                    <ul id="result-points" class="text-xs text-gray-400 space-y-2 list-disc list-inside"></ul>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="w-full mt-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 transition-colors font-bold text-white border border-white/10">
+                إعادة الاختبار
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Questions same as before but focused on 5th-8th graders
+        const questions = [
+            {
+                question: "في حصة العلوم، ما هو النشاط الذي يجعلك متحمساً؟",
+                options: [
+                    { text: "تركيب النماذج والقيام بالتجارب اليدوية.", score: { mech: 3, prog: 0, elec: 1 } },
+                    { text: "فهم كيفية عمل الأجهزة وحل المسائل الرياضية.", score: { mech: 0, prog: 3, elec: 1 } },
+                    { text: "توصيل الدوائر الكهربائية الصغيرة وإضاءة المصابيح.", score: { mech: 1, prog: 0, elec: 3 } }
+                ]
+            },
+            {
+                question: "إذا تعطلت دراجتك الهوائية أو لعبة تحبها، ماذا تفعل؟",
+                options: [
+                    { text: "أحضر مفتاح الربط وأحاول إصلاح الجزء المكسور بيدي.", score: { mech: 3, prog: 0, elec: 0 } },
+                    { text: "أحاول التفكير في السبب المنطقي الذي أدى للعطل أولاً.", score: { mech: 0, prog: 3, elec: 1 } },
+                    { text: "أبحث عن الأسلاك المقطوعة أو البطارية إذا كانت فارغة.", score: { mech: 1, prog: 0, elec: 3 } }
+                ]
+            },
+            {
+                question: "في ألعاب الفيديو، أي ميزة تفضل امتلاكها؟",
+                options: [
+                    { text: "بناء الحصون الضخمة والآلات العملاقة.", score: { mech: 3, prog: 1, elec: 0 } },
+                    { text: "استخدام الخرائط الذكية ووضع خطط للهجوم والدفاع.", score: { mech: 0, prog: 3, elec: 1 } },
+                    { text: "تطوير أسلحة الليزر وأجهزة الرؤية الليلية.", score: { mech: 1, prog: 0, elec: 3 } }
+                ]
+            },
+            {
+                question: "تخيل أنك تبني 'روبوت منزلي'، ما هي القطعة التي ستصممها أولاً؟",
+                options: [
+                    { text: "الأرجل والعجلات لجعله يتحرك بسرعة في المنزل.", score: { mech: 3, prog: 0, elec: 1 } },
+                    { text: "الكاميرا والحساسات ليعرف الروبوت أين يذهب.", score: { mech: 1, prog: 1, elec: 3 } },
+                    { text: "برمجة 'شات' للروبوت ليتحدث معك ويفهم أوامرك.", score: { mech: 0, prog: 3, elec: 0 } }
+                ]
+            },
+            {
+                question: "لو ذهبت إلى ورشة عمل، أي أداة تختار لتجربتها؟",
+                options: [
+                    { text: "المفك والمنشار وأدوات البناء.", score: { mech: 3, prog: 0, elec: 0 } },
+                    { text: "لوحة تحكم إلكترونية مليئة بالأزرار والأضواء.", score: { mech: 1, prog: 0, elec: 3 } },
+                    { text: "جهاز كمبيوتر لكتابة تعليمات سرية.", score: { mech: 0, prog: 3, elec: 0 } }
+                ]
+            },
+            {
+                question: "ما هو أفضل وصف لك بين أصدقائك؟",
+                options: [
+                    { text: "المهندس الماهر الذي يحب صنع الأشياء.", score: { mech: 3, prog: 0, elec: 1 } },
+                    { text: "العبقري الذي يجد حلولاً ذكية للألغاز.", score: { mech: 0, prog: 3, elec: 1 } },
+                    { text: "المخترع الذي يحب الأجهزة والتقنيات الجديدة.", score: { mech: 1, prog: 1, elec: 3 } }
+                ]
+            },
+            {
+                question: "لو كنت ستقوم بمشروع للمدرسة، ماذا ستختار؟",
+                options: [
+                    { text: "صنع مجسم لمدينة مستقبلية بكرتون وقطع بلاستيكية.", score: { mech: 3, prog: 0, elec: 0 } },
+                    { text: "تصميم موقع إلكتروني أو تطبيق بسيط.", score: { mech: 0, prog: 3, elec: 1 } },
+                    { text: "صنع مروحة تعمل ببطارية أو جهاز إنذار للباب.", score: { mech: 1, prog: 0, elec: 3 } }
+                ]
+            }
+        ];
+
+        const results = {
+            mech: {
+                title: "هندسة الميكانيكا (تصميم الروبوت)",
+                desc: "أنت الشخص الذي يصمم 'جسد' الروبوت. تهتم بكيفية حركة المفاصل وقوة التروس لجعل الروبوت يقوم بمهام صعبة مثل تسلق الجبال أو حمل الأوزان.",
+                study: "بعد الثانوية، يمكنك دخول كلية الهندسة قسم (هندسة الميكانيكا) أو قسم (الميكاترونكس).",
+                fact: "هل تعلم أن أقوى الروبوتات في العالم 'Spot' مصمم بواسطة مهندسي ميكانيكا ليستطيع التوازن حتى لو دفعه شخص بقوة؟",
+                points: ["بارع في التصميم ثلاثي الأبعاد.", "تفهم كيف تتحرك الآلات من حولك.", "تحب العمل مع المعادن والمواد الصلبة."]
+            },
+            prog: {
+                title: "هندسة الحاسبات والذكاء الاصطناعي",
+                desc: "أنت من يعطي الروبوت 'العقل'. بفضلك يستطيع الروبوت التعرف على الوجوه، التحدث مع الناس، واتخاذ قرارات ذكية بمفرده.",
+                study: "يمكنك دراسة هذا في كليات (الحاسبات والمعلومات) أو (هندسة الحاسبات) وتخصص (الذكاء الاصطناعي).",
+                fact: "الروبوتات اليوم لا تنفذ أوامر فقط، بل بفضل المبرمجين أصبح بإمكانها تعلم مهارات جديدة بمجرد مشاهدة فيديوهات لبشر يقومون بها!",
+                points: ["تعشق لغات البرمجة والمنطق.", "تستطيع حل المشكلات المعقدة بالذكاء.", "لديك شغف بجعل الآلات 'تفكر'."]
+            },
+            elec: {
+                title: "هندسة الإلكترونيات والتحكم",
+                desc: "أنت من يصمم 'الجهاز العصبي' للروبوت. تربط العقل بالجسد عبر أسلاك وحساسات تجعل الروبوت يشعر بالحرارة، اللمس، والمسافات.",
+                study: "يمكنك دراسة هذا التخصص في كلية الهندسة قسم (هندسة الكهرباء) أو (هندسة الاتصالات والإلكترونيات).",
+                fact: "حساسات الروبوتات دقيقة جداً لدرجة أنها تستطيع الشعور بلمسة ريشة خفيفة، تماماً مثل جلد الإنسان!",
+                points: ["تحب استكشاف القطع الإلكترونية الصغيرة.", "لديك دقة عالية جداً في التركيز.", "تهتم بكيفية انتقال الطاقة والمعلومات."]
+            }
+        };
+
+        let currentQuestion = 0;
+        let totalScores = { mech: 0, prog: 0, elec: 0 };
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-number').innerText = `السؤال ${currentQuestion + 1} / ${questions.length}`;
+            document.getElementById('progress').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            document.getElementById('question-text').innerText = q.question;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-right p-5 rounded-2xl bg-white/5 border border-white/10 text-gray-100 animate-slide";
+                btn.style.animationDelay = `${idx * 0.1}s`;
+                btn.innerText = opt.text;
+                btn.onclick = () => {
+                    totalScores.mech += opt.score.mech;
+                    totalScores.prog += opt.score.prog;
+                    totalScores.elec += opt.score.elec;
+                    
+                    if (currentQuestion < questions.length - 1) {
+                        currentQuestion++;
+                        showQuestion();
+                    } else {
+                        showResult();
+                    }
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            let winner = 'mech';
+            if (totalScores.prog > totalScores.mech && totalScores.prog > totalScores.elec) winner = 'prog';
+            else if (totalScores.elec > totalScores.mech && totalScores.elec > totalScores.prog) winner = 'elec';
+
+            const res = results[winner];
+            document.getElementById('result-title').innerText = res.title;
+            document.getElementById('result-desc').innerText = res.desc;
+            document.getElementById('result-study').innerText = res.study;
+            document.getElementById('result-fact').innerText = res.fact;
+            
+            const list = document.getElementById('result-points');
+            list.innerHTML = res.points.map(p => `<li>${p}</li>`).join('');
+        }
+    </script>
+</body>
+</html>
